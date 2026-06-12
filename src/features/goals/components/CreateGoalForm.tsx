@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useState } from "react";
 import { createGoalAction } from "@/features/goals/actions/create-goal";
+import Image from "next/image";
+import goalImage from "@/assets/images/264950d7-d7d6-4744-8bb6-6071b3160513.png";
+import { Plus } from "lucide-react";
 
 type CreateGoalProps = {
   user_id: number;
@@ -50,62 +53,87 @@ export default function CreateGoalForm({
 
   return (
     <Card
-      title="Skapa ett nytt mål"
-      description="Skapa ditt mål och lägg till milstolpar för att hålla koll på dina framsteg."
-      className="flex flex-col gap-5 text-black"
+      title="Skapa dina mål"
+      className="relative flex flex-col  text-black h-158"
     >
-      <div className="gap-5 flex flex-col">
+       <p className="w-80 mt-1">Skapa ditt mål och lägg till delmål för att hålla koll på dina framsteg.</p>
+      <div className=" absolute ">
+
+    <Image
+      src={goalImage}
+      alt="A mountain"
+      className="ml-10 object-cover opacity-90 -z-20 [mask-image:radial-gradient(circle,black_1%,transparent_70%)] overflow-hidden"
+    />
+    
+
+    <div className="relative z-10">
+      {/* Dina formulärelement */}
+    </div>
+  </div>
+      <div className="gap-4 flex flex-col mt-40">
+      
         {/* GOAL INPUTS */}
+    <div>
+      <p className="font-bold mb-1">Titel</p>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Titel"
-          className="mb-3 w-100 border border-[#4e4e4e] bg-white/30 rounded-lg p-2"
+          placeholder="T.ex. Springa ett maraton"
+          className=" w-full border border-[#4e4e4e] bg-white/30 rounded-lg p-2 z-10"
         />
+        </div>
 
+      <div >
+        <p className="font-bold mb-1">Beskrivning</p>
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Beskrivning"
-          className="mb-3 w-100 border border-[#4e4e4e] bg-white/30 rounded-lg p-2"
+          placeholder="Beskriv ditt mål och varför det är viktigt för dig"
+          className=" w-full border border-[#4e4e4e] bg-white/30 rounded-lg p-2"
         />
+        </div>
 
-        <h2>Dela upp dina mål i små delar, skapa milestones! </h2>
+      
 
         {/* MILESTONE INPUT */}
-        <div className="flex gap-2 mb-2 ">
+
+    
+        <div className="flex flex-col ">
+
+        <p className="font-bold mb-1">Delmål</p>
+
+          <div className="flex-row flex gap-2 justify-between">
           <input
             value={milestoneInput}
             onChange={(e) => setMilestoneInput(e.target.value)}
             placeholder="Lägg till delmål"
-            className="flex-1 border border-[#4e4e4e] bg-white/30 rounded-lg p-2"
+            className="flex-1 border border-[#4e4e4e] bg-white/30 rounded-lg p-2 w-full"
           />
 
-          <Button onClick={addMilestone}>
-            Lägg till
+
+
+          <Button onClick={addMilestone} className= "w-14 flex justify-center items-center">
+          <Plus />
           </Button>
-        </div>
+          </div>
 
-
-        <ul className="list-disc pl-5 space-y-1 mb-3">
+          <ul className="list-disc pl-5 space-y-1 ">
           {milestones.map((m, i) => (
             <li
               key={i}
-              className="flex justify-between items-center"
+              className="flex items-center justify-between"
             >
               <span>{m}</span>
 
               <Button onClick={() => removeMilestone(i)}>
-                X
+              X
               </Button>
             </li>
           ))}
         </ul>
 
 
-        <Button onClick={handleSubmit}>
-          Skapa mål
-        </Button>
+        
 
         {success && (
           <p className="text-green-600 mt-2">
@@ -113,6 +141,15 @@ export default function CreateGoalForm({
           </p>
         )}
       </div>
+
+        <Button onClick={handleSubmit} className="py-3 z-10 ">
+          Skapa mål
+        </Button>
+        </div>
+
+
+
+        
     </Card>
   );
 }

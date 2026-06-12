@@ -6,29 +6,38 @@ type CardProps = {
     className?: string;
 }
 
-export const Card = ({ title, description, children, className }: CardProps) => {
-    return (
-      <div className={`
-
+export const Card = ({
+  title,
+  description,
+  children,
+  className,
+}: CardProps) => {
+  return (
+    <div
+      className={`
         rounded-2xl
         p-5
         bg-white/25
-
-
         backdrop-blur-xl
         border border-white/20
         shadow-xl
         text-black
         ${className}
-      `}>
+      `}
+    >
+      {title && (
         <h2 className="text-2xl font-bold mb-1 text-black">
           {title}
         </h2>
-  
-        <p className=" text-md text-black">
+      )}
+
+      {description && (
+        <p className="text-md text-black">
           {description}
         </p>
-        {children}
-      </div>
-    );
-  };
+      )}
+
+      {children}
+    </div>
+  );
+};
