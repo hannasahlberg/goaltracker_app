@@ -19,8 +19,27 @@
   }
 }
 
+
 body {
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/*@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-bg {
+  background: linear-gradient(-45deg, #1b0b2e, #2a1450, #3b1f6b, #4c2a85);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  filter: saturate(1.1);
+}*/
